@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { getTasks } from "../api/tasks";
 import TaskItem from "./TaskItem";
+import AddTaskForm from "./AddTaskForm";
 
 const TaskList = () => {
   const [tasks, setTasks] = useState([]);
+  const [showForm, setShowForm] = useState(false);
 
   const fetchTasks = async () => {
     try {
@@ -13,10 +15,6 @@ const TaskList = () => {
     }
   };
 
-  const handelAddTask = () => {
-    console.log("Add task");
-  };
-
   useEffect(() => {
     fetchTasks();
   }, []);
@@ -24,10 +22,12 @@ const TaskList = () => {
   return (
     <div>
       <span>Task List</span>
-      <button onClick={handelAddTask}>+</button>
+      <button onClick={() => setShowForm(!showForm)}>+</button>
       {tasks.map((x) => (
         <TaskItem key={x.id} task={x} fetchTasks={fetchTasks} />
       ))}
+
+      {showForm && <AddTaskForm fetchTasks={fetchTasks} />}
     </div>
   );
 };

@@ -7,9 +7,28 @@ const getTasks = async () => {
         if (!response.ok)
             throw new Error('Failed to fetch tasks')
 
-        return await response.json()
+        return response.json()
     }
     catch (error) {
+        throw error
+    }
+}
+
+const addTask = async (title) => {
+    try {
+        const response = await fetch(`${BASE_URL}/tasks`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ title })
+        });
+
+        if (!response.ok)
+            throw new Error('Failed to add task')
+
+        return response.json()
+    } catch (error) {
         throw error
     }
 }
@@ -42,4 +61,4 @@ const toggleTaskStatus = async (id) => {
     }
 }
 
-export { getTasks, deleteTask, toggleTaskStatus }
+export { getTasks, addTask, deleteTask, toggleTaskStatus }
