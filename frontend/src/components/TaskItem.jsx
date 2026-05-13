@@ -1,15 +1,26 @@
 import React, { useState } from "react";
+import { deleteTask, toggleTaskStatus } from "../api/tasks";
 
-const TaskItem = ({ task }) => {
+const TaskItem = ({ task, fetchTasks }) => {
   const [checked, setChecked] = useState(task.completed);
 
-  const handelDeleteTask = (id) => {
-    console.log("Delete task with id:", id);
+  const handelDeleteTask = async (id) => {
+    try {
+      await deleteTask(id);
+      fetchTasks();
+    } catch (error) {
+      console.error("Error deleting task:", error);
+    }
   };
 
-  const handelStatus = (id) => {
-    setChecked(!checked);
-    console.log("Toggle status for task with id:", id);
+  const handelStatus = async (id) => {
+    try {
+      await toggleTaskStatus(id);
+      setChecked(!checked);
+      fetchTasks();
+    } catch (error) {
+      console.error("Error toggling task status:", error);
+    }
   };
 
   return (
