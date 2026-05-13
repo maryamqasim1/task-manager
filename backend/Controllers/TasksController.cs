@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 public class TasksController : ControllerBase
 {
     private static List<TaskItem> _tasks = new();
+    private static int _nextId = 1; // To keep track of the next ID to assign
 
     // GET /api/tasks
     [HttpGet]
@@ -19,7 +20,7 @@ public class TasksController : ControllerBase
     {
         var task = new TaskItem
         {
-            ID = _tasks.Count + 1,
+            ID = _nextId++,
             Title = newTask.Title,
             Completed = false,
             CreatedAt = DateTime.UtcNow
