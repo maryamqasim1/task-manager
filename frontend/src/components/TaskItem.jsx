@@ -24,19 +24,18 @@ const TaskItem = ({ task, fetchTasks }) => {
   };
 
   return (
-    <div key={task.id}>
+    <div key={task.id} className="task-item">
       <input
         type="checkbox"
         checked={checked}
         onChange={() => handelStatus(task.id)}
       />
 
-      <span>{task.title} </span>
-      <span>{task.completed ? "Done" : "Pending"} </span>
-      <span>{new Date(task.createdAt).toLocaleDateString("en-GB")} </span>
+      <span className="task-title">{task.title} </span>
+      <span className="task-status">{task.completed ? "Done" : "Pending"} </span>
+      <span className="task-date">{new Date(task.createdAt).toLocaleDateString("en-GB")} </span>
 
       <button onClick={() => handelDeleteTask(task.id)}>Delete</button>
-      <hr />
     </div>
   );
 };
