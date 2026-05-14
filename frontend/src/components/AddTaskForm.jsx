@@ -20,14 +20,20 @@ const AddTaskForm = ({ fetchTasks }) => {
   };
 
   return (
-    <div>
+    <div className="task-form">
       <label>Task Name </label>
-      <input
-        type="text"
-        value={taskName}
-        onChange={(e) => setTaskName(e.target.value)}
-      />
-      <button onClick={handelAddTask}>Add</button>
+
+      <div className="input-group">
+        <input
+          type="text"
+          maxLength={30}
+          value={taskName}
+          onChange={(e) => setTaskName(e.target.value)}
+          placeholder="Enter a task..."
+        />
+
+        <button onClick={handelAddTask}>Add</button>
+      </div>
     </div>
   );
 };

@@ -40,3 +40,114 @@
 .read-the-docs {
   color: #888;
 }
+
+body {
+  background: #97c0c7c3;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.header span {
+  font-size: 28px;
+  font-weight: bold;
+  color: black;
+}
+
+.header button {
+  padding: 8px 15px;
+  border: none;
+  background: #04555d;
+}
+
+.header button:hover {
+  transform: scale(1.1);
+  border: none;
+}
+
+.task-container {
+  color: black;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+/* Task Item Styles */
+.task-item {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  gap: 10px;
+  border-bottom: 1px solid #04555d;
+  text-align: left;
+}
+
+.task-item .task-title {
+  width: 200px;
+}
+
+.task-item .task-status {
+  width: 80px;
+}
+
+.task-item .task-date {
+  width: 100px;
+}
+
+.task-item button {
+  margin-left: auto;
+  background: red;
+  border: none;
+  padding: 5px 10px;
+}
+
+/* Task Form Styles */
+.task-form {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.task-form label {
+  font-weight: bold;
+  color: black;
+  font-size: 18px;
+}
+
+.input-group {
+  display: flex;
+  gap: 5px;
+}
+
+.input-group input {
+  flex: 1;
+  padding: 14px;
+  border: 2px solid #ccc;
+  border-radius: 12px;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.input-group input:focus {
+  border-color: #ff4d8d;
+}
+
+.input-group button {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff4d8d, #ff7eb3);
+  color: white;
+  font-weight: bold;
+  transition: 0.2s ease;
+}
+
+.input-group button:hover {
+  transform: translateY(-1px);
+}

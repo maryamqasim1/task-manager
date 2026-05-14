@@ -20,12 +20,17 @@ const TaskList = () => {
   }, []);
 
   return (
-    <div>
-      <span>Task List</span>
-      <button onClick={() => setShowForm(!showForm)}>+</button>
-      {tasks.map((x) => (
-        <TaskItem key={x.id} task={x} fetchTasks={fetchTasks} />
-      ))}
+    <div className="app">
+      <div className="header">
+        <span>Task List</span>
+        <button onClick={() => setShowForm(!showForm)}>+</button>
+      </div>
+
+      <div className="task-container">
+        {tasks.map((x) => (
+          <TaskItem key={x.id} task={x} fetchTasks={fetchTasks} />
+        ))}
+      </div>
 
       {showForm && <AddTaskForm fetchTasks={fetchTasks} />}
     </div>
